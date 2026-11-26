@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Оформление заказа уборки - Чистый дом</title>
+  <meta name="description" content="Расчёт стоимости уборки квартиры, дома и дополнительных услуг.">
+  <link rel="stylesheet" href="style.css?v=hero-cut-87">
+  <link rel="stylesheet" href="order.css?v=autofill-75">
+</head>
+<body class="order-body">
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="icon-home" viewBox="0 0 24 24">
+      <path d="m3.5 11 8.5-7.5 8.5 7.5"/><path d="M5.6 9.5V20h12.8V9.5"/><path d="M9.5 20v-6.2h5V20"/>
+    </symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24">
+      <path d="M21.2 16.2V19a2.1 2.1 0 0 1-2.3 2.1 18.8 18.8 0 0 1-8.2-2.9 18.4 18.4 0 0 1-5.6-5.6 18.8 18.8 0 0 1-2.9-8.2A2.1 2.1 0 0 1 4.3 2h2.8A2.1 2.1 0 0 1 9.2 3.8c.1.9.4 1.8.7 2.6a2.1 2.1 0 0 1-.5 2.2L8.2 9.8a15.2 15.2 0 0 0 6 6L15.4 14a2.1 2.1 0 0 1 2.2-.5c.8.3 1.7.6 2.6.7a2.1 2.1 0 0 1 1 2Z"/>
+    </symbol>
+    <symbol id="icon-location" viewBox="0 0 24 24"><path d="M12 21s6.5-5.5 6.5-11A6.5 6.5 0 0 0 5.5 10c0 5.5 6.5 11 6.5 11Z"/><path d="M12 12.4a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><path d="M4 6.5h16v11H4z"/><path d="m4.5 7 7.5 6 7.5-6"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <path d="M12 3.5 19 6v5.7c0 4.2-2.8 7.4-7 8.8-4.2-1.4-7-4.6-7-8.8V6l7-2.5Z"/><path d="m8.8 12 2.1 2.1 4.5-4.7"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5.2 12.2 4.3 4.3 9.3-9.4"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/><path d="M12 7.5V12l3.1 2"/></symbol>
+    <symbol id="icon-list" viewBox="0 0 24 24"><path d="M8.2 6.8h10.6M8.2 12h10.6M8.2 17.2h10.6"/><path d="m3.8 6.8.9.9 1.8-2m-2.7 6.3.9.9 1.8-2m-2.7 6.3.9.9 1.8-2"/></symbol>
+    <symbol id="icon-bucket" viewBox="0 0 24 24"><path d="M5.2 8.8h13.6l-1.4 10.1c-.1.8-.8 1.3-1.6 1.3H8.2c-.8 0-1.5-.6-1.6-1.3L5.2 8.8Z"/><path d="M8 8.8V7.5a4 4 0 0 1 8 0v1.3M7.2 13.5h9.6"/></symbol>
+    <symbol id="icon-building" viewBox="0 0 24 24"><path d="M5 20V6.2L14 3v17M14 9h5v11"/><path d="M8 8h2M8 12h2M8 16h2M16.5 13h.1M16.5 17h.1"/></symbol>
+    <symbol id="icon-sofa" viewBox="0 0 24 24"><path d="M6.5 12.5v-2.3c0-1 .8-1.8 1.8-1.8h7.4c1 0 1.8.8 1.8 1.8v2.3"/><path d="M4.7 12.1c-1 0-1.8.8-1.8 1.8v3.6h18.2v-3.6c0-1-.8-1.8-1.8-1.8M5.4 17.5v2M18.6 17.5v2"/></symbol>
+    <symbol id="icon-calculator" viewBox="0 0 24 24"><path d="M6 3.8h12c.8 0 1.4.6 1.4 1.4v13.6c0 .8-.6 1.4-1.4 1.4H6c-.8 0-1.4-.6-1.4-1.4V5.2c0-.8.6-1.4 1.4-1.4Z"/><path d="M7.8 7.1h8.4M8 11h.1M12 11h.1M16 11h.1M8 15h.1M12 15h.1M16 15h.1"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <header class="site-header order-header">
+    <div class="header-primary">
+      <div class="container header-row">
+        <a class="brand" href="index.html" aria-label="Чистый дом, вернуться на главную">
+          <span class="brand-mark"><svg><use href="#icon-home"></use></svg></span>
+          <span><strong>Чистый дом</strong><small>Клининговая компания</small></span>
+        </a>
+        <div class="header-meta header-location">
+          <svg class="header-meta-icon"><use href="#icon-location"></use></svg>
+          <span><strong>Москва и Московская область</strong><small><svg><use href="#icon-clock"></use></svg>Ежедневно 8:00–22:00</small></span>
+        </div>
+        <div class="header-meta header-contact">
+          <a href="tel:+74951201020"><svg><use href="#icon-phone"></use></svg><strong>+7 (495) 120-10-20</strong></a>
+          <a href="mailto:info@chistydom.ru"><svg><use href="#icon-mail"></use></svg><span>info@chistydom.ru</span></a>
+        </div>
+        <div class="header-actions">
+          <a class="btn btn-outline" href="tel:+74951201020">Заказать звонок</a>
+          <a class="btn btn-primary header-order-btn" href="#orderForm"><svg><use href="#icon-calculator"></use></svg>Онлайн-заказ</a>
+          <button class="icon-button mobile-toggle" type="button" aria-label="Открыть меню" aria-expanded="false"><svg><use href="#icon-menu"></use></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="header-nav-row">
+      <nav class="container main-nav" aria-label="Основная навигация">
+        <a href="index.html#services">Виды уборки</a>
+        <a href="index.html#process">Цены и состав уборки</a>
+        <a href="index.html#cleaners">Наши клинеры</a>
+        <a href="index.html#reviews">Отзывы</a>
+        <a href="index.html#contacts">Контакты</a>
+      </nav>
+    </div>
+    <nav class="mobile-menu" aria-label="Мобильная навигация">
+      <a href="index.html#services">Виды уборки</a>
+      <a href="index.html#process">Как мы работаем</a>
+      <a href="index.html#cleaners">Наши клинеры</a>
+      <a href="index.html#reviews">Отзывы</a>
+      <a href="index.html#contacts">Контакты</a>
+      <a class="btn btn-outline" href="tel:+74951201020">Позвонить</a>
+    </nav>
+  </header>
+  <div class="header-spacer" aria-hidden="true"></div>
+
+  <main class="order-main">
+    <section class="order-intro">
+      <div class="container order-intro-inner">
+        <a class="order-back-link" href="index.html">
+          <svg><use href="#icon-arrow"></use></svg>
+          Вернуться на главную
+        </a>
+        <div class="order-intro-copy">
+          <h1>Оформление заказа уборки <span>шаг 1/3</span></h1>
+        </div>
+        <ol class="order-progress" aria-label="Этапы оформления">
+          <li class="active" data-progress-step="1"><span>1</span><div><strong>Параметры</strong></div></li>
+          <li data-progress-step="2"><span>2</span><div><strong>Контактные данные</strong></div></li>
+          <li data-progress-step="3"><span>3</span><div><strong>Способ оплаты</strong></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="container order-workspace" aria-label="Оформление заказа уборки">
+      <form class="order-form" id="orderForm" novalidate>
+        <section class="order-step active" data-step="1" aria-labelledby="step1Title">
+          <h2 class="calculator-section-title" id="step1Title">Дата и время</h2>
+          <div class="schedule-picker">
+            <section class="calendar-panel" aria-label="Календарь уборки">
+              <header>
+                <strong id="calendarMonth">Июль 2026</strong>
+                <span>
+                  <button type="button" id="calendarPrev" aria-label="Предыдущий месяц">‹</button>
+                  <button type="button" id="calendarNext" aria-label="Следующий месяц">›</button>
+                </span>
+              </header>
+              <div class="calendar-weekdays" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+              <div class="calendar-days" id="calendarDays"></div>
+            </section>
+            <fieldset class="order-fieldset time-picker-fieldset">
+              <legend>Доступное время начала</legend>
+              <div class="time-choice-list" id="timeChoices"></div>
+            </fieldset>
+          </div>
+
+          <h2 class="calculator-section-title">Квартира</h2>
+          <div class="apartment-controls">
+            <label class="apartment-select">
+              <span class="sr-only">Количество комнат</span>
+              <select id="roomsSelect" name="rooms">
+                <option value="1">1-комнатная квартира</option>
+                <option value="2">2-комнатная квартира</option>
+                <option value="3">3-комнатная квартира</option>
+                <option value="4">4-комнатная квартира</option>
+                <option value="5">5-комнатная квартира</option>
+              </select>
+            </label>
+            <div class="area-presets" role="group" aria-label="Площадь квартиры">
+              <button type="button" data-area="40" class="active">до 40 м²</button>
+              <button type="button" data-area="50">до 50 м²</button>
+              <button type="button" data-area="65">до 65 м²</button>
+            </div>
+            <label class="bathroom-select">
+              <span class="sr-only">Количество санузлов</span>
+              <select id="bathroomsSelect" name="bathrooms">
+                <option value="1">1 санузел</option>
+                <option value="2">2 санузла</option>
+                <option value="3">3 санузла</option>
+                <option value="4">4 санузла</option>
+              </select>
+            </label>
+          </div>
+          <input id="orderArea" type="hidden" value="40">
+          <output id="orderAreaOutput" for="orderArea" hidden>40 м²</output>
+          <output id="roomsOutput" hidden>1</output>
+          <output id="bathroomsOutput" hidden>1</output>
+
+          <fieldset class="order-fieldset segmented-fieldset service-choice-group">
+            <legend>Вы выбрали</legend>
+            <div class="segmented-options service-choice-list">
+              <label><input type="radio" name="service" value="maintenance"><span>Стандартная уборка</span></label>
+              <label><input type="radio" name="service" value="renovation"><span>Уборка после ремонта</span></label>
+              <label><input type="radio" name="service" value="general" checked><span>Генеральная уборка</span></label>
+              <label><input type="radio" name="service" value="furniture"><span>Химчистка мебели</span></label>
+              <label><input type="radio" name="service" value="house"><span>Дом или коттедж</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="order-fieldset segmented-fieldset frequency-fieldset">
+            <legend>Периодичность уборки</legend>
+            <div class="segmented-options frequency-options">
+              <label><input type="radio" name="frequency" value="once" checked><span>Один раз</span></label>
+              <label><input type="radio" name="frequency" value="weekly"><span>Каждую неделю <em>−20%</em></span></label>
+              <label><input type="radio" name="frequency" value="biweekly"><span>Каждые две недели <em>−15%</em></span></label>
+              <label><input type="radio" name="frequency" value="monthly"><span>Раз в месяц <em>−10%</em></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="order-fieldset extras-fieldset" id="extrasSection">
+            <legend>Дополнительные опции</legend>
+            <div class="extras-choice-list">
+              <label class="extra-tile"><input type="checkbox" name="extra" value="oven" data-price="600"><img src="images/order-icons/oven.png" width="192" height="192" alt="" aria-hidden="true"><strong>Почистить духовку внутри</strong><span><em>600 ₽</em><b>+</b></span></label>
+              <label class="extra-tile"><input type="checkbox" name="extra" value="fridge" data-price="800"><img src="images/order-icons/fridge.png" width="192" height="192" alt="" aria-hidden="true"><strong>Почистить холодильник внутри</strong><span><em>800 ₽</em><b>+</b></span></label>
+              <label class="extra-tile"><input type="checkbox" name="extra" value="windows" data-price="1200"><img src="images/order-icons/window.png" width="192" height="192" alt="" aria-hidden="true"><strong>Помыть окна</strong><span><em>1 200 ₽</em><b>+</b></span></label>
+              <label class="extra-tile"><input type="checkbox" name="extra" value="ironing" data-price="700"><img src="images/order-icons/iron.png" width="192" height="192" alt="" aria-hidden="true"><strong>Погладить бельё</strong><span><em>700 ₽</em><b>+</b></span></label>
+              <label class="extra-tile"><input type="checkbox" name="extra" value="microwave" data-price="500"><img src="images/order-icons/microwave.png" width="192" height="192" alt="" aria-hidden="true"><strong>Почистить микроволновку</strong><span><em>500 ₽</em><b>+</b></span></label>
+              <label class="extra-tile"><input type="checkbox" name="extra" value="cabinets" data-price="1400"><img src="images/order-icons/cabinet.png" width="192" height="192" alt="" aria-hidden="true"><strong>Убрать внутри кухонных шкафов</strong><span><em>1 400 ₽</em><b>+</b></span></label>
+              <label class="extra-tile"><input type="checkbox" name="extra" value="chandelier" data-price="500"><img src="images/order-icons/chandelier.png" width="192" height="192" alt="" aria-hidden="true"><strong>Помыть люстру</strong><span><em>500 ₽</em><b>+</b></span></label>
+              <label class="extra-tile"><input type="checkbox" name="extra" value="blinds" data-price="900"><img src="images/order-icons/blinds.png" width="192" height="192" alt="" aria-hidden="true"><strong>Протереть жалюзи</strong><span><em>900 ₽</em><b>+</b></span></label>
+              <label class="extra-tile"><input type="checkbox" name="extra" value="balcony" data-price="1000"><img src="images/order-icons/balcony.png" width="192" height="192" alt="" aria-hidden="true"><strong>Убраться на балконе</strong><span><em>1 000 ₽</em><b>+</b></span></label>
+              <label class="extra-tile"><input type="checkbox" name="extra" value="linen" data-price="500"><img src="images/order-icons/bed.png" width="192" height="192" alt="" aria-hidden="true"><strong>Поменять постельное бельё</strong><span><em>500 ₽</em><b>+</b></span></label>
+              <label class="extra-tile"><input type="checkbox" name="extra" value="hood" data-price="600"><img src="images/order-icons/hood.png" width="192" height="192" alt="" aria-hidden="true"><strong>Вымыть вытяжку</strong><span><em>600 ₽</em><b>+</b></span></label>
+              <label class="extra-tile"><input type="checkbox" name="extra" value="wardrobe" data-price="800"><img src="images/order-icons/wardrobe.png" width="192" height="192" alt="" aria-hidden="true"><strong>Убрать внутри гардероба</strong><span><em>800 ₽</em><b>+</b></span></label>
+            </div>
+          </fieldset>
+
+          <div class="step-actions step-actions-end">
+            <button class="btn btn-primary" type="button" data-next>Продолжить <svg><use href="#icon-arrow"></use></svg></button>
+          </div>
+        </section>
+
+        <section class="order-step" data-step="2" aria-labelledby="step2Title" hidden>
+          <header class="step-header">
+            <div><span>Шаг 2 из 3</span><h2 id="step2Title">Контактные данные</h2></div>
+            <p>Нажмите на любое поле, чтобы увидеть пример заполнения.</p>
+          </header>
+
+          <div class="contact-fields">
+            <label><span>Ваше имя</span><input type="text" name="name" autocomplete="off" placeholder="Ваше имя" readonly aria-readonly="true" data-demo-autofill></label>
+            <label><span>Телефон</span><input type="tel" name="phone" autocomplete="off" placeholder="Телефон" readonly aria-readonly="true" data-demo-autofill></label>
+            <label class="contact-wide"><span>Адрес</span><input type="text" name="address" autocomplete="off" placeholder="Адрес" readonly aria-readonly="true" data-demo-autofill></label>
+            <label class="contact-wide"><span>Электронная почта</span><input type="email" name="email" autocomplete="off" placeholder="Электронная почта" readonly aria-readonly="true" data-demo-autofill></label>
+          </div>
+
+          <label class="order-textarea-field">
+            <span>Комментарий</span>
+            <textarea name="comment" rows="4" placeholder="Комментарий к заказу" readonly aria-readonly="true" data-demo-autofill></textarea>
+          </label>
+
+          <div class="step-actions">
+            <button class="btn btn-outline order-back-button" type="button" data-back><svg><use href="#icon-arrow"></use></svg> Назад</button>
+            <button class="btn btn-primary" type="button" data-next>Продолжить <svg><use href="#icon-arrow"></use></svg></button>
+          </div>
+        </section>
+
+        <section class="order-step" data-step="3" aria-labelledby="step3Title" hidden>
+          <header class="step-header">
+            <div><span>Шаг 3 из 3</span><h2 id="step3Title">Проверьте параметры</h2></div>
+            <p>Проверьте состав услуг и предварительную стоимость.</p>
+          </header>
+
+          <dl class="order-review-list">
+            <div><dt>Услуга</dt><dd data-review="service">Поддерживающая уборка</dd></div>
+            <div><dt>Объём</dt><dd data-review="volume">1 комната, 1 санузел, 35 м²</dd></div>
+            <div><dt>Дата и время</dt><dd data-review="schedule">Не выбрано</dd></div>
+            <div><dt>Адрес</dt><dd data-review="address">Не указан</dd></div>
+            <div><dt>Контакт</dt><dd data-review="contact">Не указан</dd></div>
+            <div><dt>Дополнительно</dt><dd data-review="extras">Без дополнительных услуг</dd></div>
+          </dl>
+
+          <fieldset class="order-fieldset payment-fieldset">
+            <legend>Способ оплаты</legend>
+            <div class="payment-choice-list">
+              <label><input type="radio" name="payment" value="card" checked><span><strong>Картой после уборки</strong><small>Терминал у специалиста</small></span></label>
+              <label><input type="radio" name="payment" value="cash"><span><strong>Наличными после уборки</strong><small>Оплата по факту выполнения</small></span></label>
+              <label><input type="radio" name="payment" value="online"><span><strong>По ссылке после уборки</strong><small>Отправим ссылку на оплату</small></span></label>
+            </div>
+          </fieldset>
+
+          <label class="order-consent">
+            <input type="checkbox" name="demoAcknowledgement" required>
+            <span>Подтверждаю параметры расчёта.</span>
+          </label>
+
+          <div class="step-actions">
+            <button class="btn btn-outline order-back-button" type="button" data-back><svg><use href="#icon-arrow"></use></svg> Назад</button>
+            <button class="btn btn-primary" type="submit">Показать итог <svg><use href="#icon-check"></use></svg></button>
+          </div>
+        </section>
+      </form>
+
+      <section class="order-success" id="orderSuccess" hidden aria-live="polite">
+        <span class="success-icon"><svg><use href="#icon-check"></use></svg></span>
+        <h2>Демонстрация заказа</h2>
+        <a class="btn btn-primary" href="index.html">Вернуться на главную</a>
+      </section>
+
+      <aside class="order-summary" aria-labelledby="summaryTitle">
+        <div class="summary-heading"><h2 id="summaryTitle">Ваш заказ</h2></div>
+        <dl class="summary-list">
+          <div><dt>Услуга</dt><dd id="summaryService">Поддерживающая</dd></div>
+          <div><dt>Дата начала</dt><dd id="summarySchedule">Не выбрана</dd></div>
+          <div><dt>Площадь</dt><dd id="summaryArea">35 м²</dd></div>
+          <div><dt>Комнаты и санузлы</dt><dd id="summaryVolume">1 + 1</dd></div>
+          <div><dt>Регулярность</dt><dd id="summaryFrequency">Разовая</dd></div>
+          <div id="summaryExtrasRow" hidden><dt>Дополнительно</dt><dd id="summaryExtras">0 ₽</dd></div>
+        </dl>
+        <button class="summary-extras-button" type="button" id="chooseExtrasButton">Выбрать дополнительные опции</button>
+        <div class="summary-total"><span>К оплате</span><strong id="summaryPrice">2 500 ₽</strong><small>Предварительная стоимость</small></div>
+        <button class="btn btn-primary summary-next-button" type="button" id="summaryNextButton">Продолжить</button>
+        <ul class="summary-trust">
+          <li><svg><use href="#icon-shield"></use></svg><span><strong>Без предоплаты</strong><small>Оплата после уборки</small></span></li>
+          <li><svg><use href="#icon-clock"></use></svg><span><strong>Фиксируем время</strong><small>Приедем в выбранный интервал</small></span></li>
+          <li><svg><use href="#icon-check"></use></svg><span><strong>Цена согласуется</strong><small>Никаких скрытых доплат</small></span></li>
+        </ul>
+        <a class="summary-phone" href="tel:+74951201020">Нужна помощь? +7 (495) 120-10-20</a>
+        <label class="promo-field"><span>У вас есть промокод?</span><span><input id="promoInput" type="text" placeholder="Введите промокод"><button id="promoButton" type="button" aria-label="Применить промокод"><svg><use href="#icon-check"></use></svg></button></span><small id="promoMessage" aria-live="polite"></small></label>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="order-footer">
+    <div class="container"><span>© 2024 Клининговая компания «Чистый дом»</span><a href="index.html#contacts">Контакты</a></div>
+  </footer>
+
+  <script src="order.js?v=hero-header-80"></script>
+</body>
+</html>

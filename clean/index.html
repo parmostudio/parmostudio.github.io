@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Чистый дом - клининговая компания в Москве</title>
+  <meta name="description" content="Профессиональная уборка квартир, домов и коттеджей в Москве. Честная стоимость, удобное время и заказ без предоплаты.">
+  <link rel="stylesheet" href="style.css?v=hero-layered-115">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="icon-home" viewBox="0 0 24 24">
+      <path d="m3.5 11 8.5-7.5 8.5 7.5"/>
+      <path d="M5.6 9.5V20h12.8V9.5"/>
+      <path d="M9.5 20v-6.2h5V20"/>
+    </symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24">
+      <path d="M21.2 16.2V19a2.1 2.1 0 0 1-2.3 2.1 18.8 18.8 0 0 1-8.2-2.9 18.4 18.4 0 0 1-5.6-5.6 18.8 18.8 0 0 1-2.9-8.2A2.1 2.1 0 0 1 4.3 2h2.8A2.1 2.1 0 0 1 9.2 3.8c.1.9.4 1.8.7 2.6a2.1 2.1 0 0 1-.5 2.2L8.2 9.8a15.2 15.2 0 0 0 6 6L15.4 14a2.1 2.1 0 0 1 2.2-.5c.8.3 1.7.6 2.6.7a2.1 2.1 0 0 1 1 2Z"/>
+    </symbol>
+    <symbol id="icon-location" viewBox="0 0 24 24">
+      <path d="M12 21s6.5-5.5 6.5-11A6.5 6.5 0 0 0 5.5 10c0 5.5 6.5 11 6.5 11Z"/>
+      <path d="M12 12.4a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/>
+    </symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24">
+      <path d="M4 6.5h16v11H4z"/>
+      <path d="m4.5 7 7.5 6 7.5-6"/>
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <path d="M12 3.5 19 6v5.7c0 4.2-2.8 7.4-7 8.8-4.2-1.4-7-4.6-7-8.8V6l7-2.5Z"/>
+      <path d="m8.8 12 2.1 2.1 4.5-4.7"/>
+    </symbol>
+    <symbol id="icon-leaf" viewBox="0 0 24 24">
+      <path d="M20 4.5c-7.4.1-12.7 3-14.4 8.1-1.1 3.2.7 6.1 3.8 6.8 5.4 1.2 9.1-4 10.6-14.9Z"/>
+      <path d="M4 20c2.6-5.3 6.2-8.9 11.6-11"/>
+    </symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24">
+      <path d="M16.8 19.2c-.5-2.4-2.5-4.2-4.8-4.2s-4.3 1.8-4.8 4.2"/>
+      <path d="M12 12.1a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"/>
+      <path d="M20.5 18.2c-.3-1.8-1.6-3.2-3.4-3.7"/>
+      <path d="M16.1 5.9a2.6 2.6 0 0 1 .1 5"/>
+      <path d="M3.5 18.2c.3-1.8 1.6-3.2 3.4-3.7"/>
+      <path d="M7.9 5.9a2.6 2.6 0 0 0-.1 5"/>
+    </symbol>
+    <symbol id="icon-calculator" viewBox="0 0 24 24">
+      <path d="M6 3.8h12c.8 0 1.4.6 1.4 1.4v13.6c0 .8-.6 1.4-1.4 1.4H6c-.8 0-1.4-.6-1.4-1.4V5.2c0-.8.6-1.4 1.4-1.4Z"/>
+      <path d="M7.8 7.1h8.4"/>
+      <path d="M8 11h.1M12 11h.1M16 11h.1M8 15h.1M12 15h.1M16 15h.1"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5.2 12.2 4.3 4.3 9.3-9.4"/>
+    </symbol>
+    <symbol id="icon-list" viewBox="0 0 24 24">
+      <path d="M8.2 6.8h10.6"/>
+      <path d="M8.2 12h10.6"/>
+      <path d="M8.2 17.2h10.6"/>
+      <path d="m3.8 6.8.9.9 1.8-2"/>
+      <path d="m3.8 12 .9.9 1.8-2"/>
+      <path d="m3.8 17.2.9.9 1.8-2"/>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/>
+      <path d="M12 7.5V12l3.1 2"/>
+    </symbol>
+    <symbol id="icon-tag" viewBox="0 0 24 24">
+      <path d="M3.8 11.2 11.3 3.7h7.1c1 0 1.9.8 1.9 1.9v7.1l-7.5 7.5a2 2 0 0 1-2.8 0l-6.2-6.2a2 2 0 0 1 0-2.8Z"/>
+      <path d="M15.8 8.2h.1"/>
+    </symbol>
+    <symbol id="icon-award" viewBox="0 0 24 24">
+      <path d="M12 15.2a6.1 6.1 0 1 0 0-12.2 6.1 6.1 0 0 0 0 12.2Z"/>
+      <path d="m8.2 14-1 7 4.8-2.8 4.8 2.8-1-7"/>
+      <path d="m12 6.1.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3.9-1.8Z"/>
+    </symbol>
+    <symbol id="icon-sofa" viewBox="0 0 24 24">
+      <path d="M6.5 12.5v-2.3c0-1 .8-1.8 1.8-1.8h7.4c1 0 1.8.8 1.8 1.8v2.3"/>
+      <path d="M4.7 12.1c-1 0-1.8.8-1.8 1.8v3.6h18.2v-3.6c0-1-.8-1.8-1.8-1.8"/>
+      <path d="M5.4 17.5v2M18.6 17.5v2"/>
+    </symbol>
+    <symbol id="icon-bucket" viewBox="0 0 24 24">
+      <path d="M5.2 8.8h13.6l-1.4 10.1c-.1.8-.8 1.3-1.6 1.3H8.2c-.8 0-1.5-.6-1.6-1.3L5.2 8.8Z"/>
+      <path d="M8 8.8V7.5a4 4 0 0 1 8 0v1.3"/>
+      <path d="M7.2 13.5h9.6"/>
+    </symbol>
+    <symbol id="icon-window" viewBox="0 0 24 24">
+      <path d="M5 4.5h14v15H5z"/>
+      <path d="M12 4.5v15M5 12h14"/>
+    </symbol>
+    <symbol id="icon-building" viewBox="0 0 24 24">
+      <path d="M5 20V6.2L14 3v17"/>
+      <path d="M14 9h5v11"/>
+      <path d="M8 8h2M8 12h2M8 16h2M16.5 13h.1M16.5 17h.1"/>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h13"/>
+      <path d="m13 6 6 6-6 6"/>
+    </symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24">
+      <path d="m12 3.4 2.5 5.1 5.6.8-4 3.9.9 5.5-5-2.6-5 2.6.9-5.5-4-3.9 5.6-.8L12 3.4Z"/>
+    </symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16"/>
+    </symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="header-primary">
+      <div class="container header-row">
+        <a class="brand" href="#top" aria-label="Чистый дом">
+          <span class="brand-mark"><svg><use href="#icon-home"></use></svg></span>
+          <span>
+            <strong>Чистый дом</strong>
+            <small>Клининговая компания</small>
+          </span>
+        </a>
+
+        <div class="header-location" aria-label="Зона работы и часы">
+          <span><svg><use href="#icon-location"></use></svg>Москва и Московская область</span>
+          <span><svg><use href="#icon-clock"></use></svg>Ежедневно 8:00–22:00</span>
+        </div>
+
+        <nav class="header-inline-nav" aria-label="Основная навигация">
+          <a href="#services">Виды уборки</a>
+          <a href="#process">Цены и состав</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+
+        <a class="header-phone" href="tel:+74951201020">
+          <svg><use href="#icon-phone"></use></svg>
+          <span>+7 (495) 120-10-20</span>
+        </a>
+
+        <button class="btn btn-primary header-order-btn open-modal" type="button">Заказать звонок</button>
+
+        <button class="icon-button mobile-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <svg><use href="#icon-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" aria-label="Мобильная навигация">
+      <a href="#services">Виды уборки</a>
+      <a href="#process">Как мы работаем</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="order.html">Цены</a>
+      <a href="#contacts">Контакты</a>
+      <button class="mobile-secondary-action open-modal" type="button">Заказать звонок</button>
+      <div class="mobile-menu-meta">
+        <span><svg><use href="#icon-location"></use></svg>Москва и Московская область</span>
+        <span><svg><use href="#icon-clock"></use></svg>Ежедневно 8:00–22:00</span>
+        <a href="tel:+74951201020"><svg><use href="#icon-phone"></use></svg>+7 (495) 120-10-20</a>
+      </div>
+    </nav>
+  </header>
+  <div class="header-spacer" aria-hidden="true"></div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-stage">
+        <div class="hero-copy">
+          <div class="hero-rating-badge hero-review-above" aria-label="Рейтинг Google 4.7 и Яндекс 5 из 5">
+            <a
+              class="hero-rating-link"
+              href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A7%D0%B8%D1%81%D1%82%D1%8B%D0%B9+%D0%B4%D0%BE%D0%BC+%D0%BA%D0%BB%D0%B8%D0%BD%D0%B8%D0%BD%D0%B3+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Открыть отзывы о компании в Google Картах"
+            >
+              <img src="images/review-google-rating.png" alt="Google: рейтинг 4.7 из 5">
+            </a>
+            <a
+              class="hero-rating-link"
+              href="https://yandex.ru/maps/?text=%D0%A7%D0%B8%D1%81%D1%82%D1%8B%D0%B9%20%D0%B4%D0%BE%D0%BC%20%D0%BA%D0%BB%D0%B8%D0%BD%D0%B8%D0%BD%D0%B3%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Открыть отзывы о компании на Яндекс Картах"
+            >
+              <img src="images/review-yandex-rating.png" alt="Яндекс: рейтинг 5 из 5">
+            </a>
+          </div>
+          <h1>
+            <span>Профессиональная</span>
+            <span>уборка квартир</span>
+          </h1>
+          <p>Приедем в удобное окно и бережно наведём чистоту за 2–4 часа.</p>
+          <ul class="hero-benefits" aria-label="Преимущества заказа">
+            <li>Цена известна заранее</li>
+            <li>Проверенные клинеры</li>
+            <li>Без предоплаты</li>
+          </ul>
+        </div>
+
+        <figure class="hero-person">
+          <img src="images/hero-cleaner-man-v2.png" alt="Клинер компании «Чистый дом» с профессиональным инвентарём" width="1086" height="1448" fetchpriority="high">
+        </figure>
+      </div>
+
+      <form class="container hero-mini-calc" data-mini-calc>
+        <div class="hero-calc-column hero-calc-parameters">
+          <p class="hero-calc-label">Параметры уборки</p>
+          <div class="mini-stepper">
+            <button type="button" data-mini-step="rooms" data-direction="down" aria-label="Уменьшить количество комнат">−</button>
+            <output data-mini-rooms>1-комнатная</output>
+            <button type="button" data-mini-step="rooms" data-direction="up" aria-label="Увеличить количество комнат">+</button>
+          </div>
+          <div class="mini-stepper">
+            <button type="button" data-mini-step="bathrooms" data-direction="down" aria-label="Уменьшить количество санузлов">−</button>
+            <output data-mini-bathrooms>1 санузел</output>
+            <button type="button" data-mini-step="bathrooms" data-direction="up" aria-label="Увеличить количество санузлов">+</button>
+          </div>
+        </div>
+
+        <div class="hero-calc-column hero-calc-contact">
+          <p class="hero-calc-label">Куда перезвонить</p>
+          <label class="hero-mini-phone">
+            <span>Ваш номер телефона</span>
+            <input type="tel" name="phone" autocomplete="tel" placeholder="Ваш номер телефона" required>
+          </label>
+          <label class="hero-mini-consent">
+            <input type="checkbox" required>
+            <span>Понимаю, что это демонстрация расчёта</span>
+          </label>
+        </div>
+
+        <div class="hero-calc-column hero-calc-actions">
+          <p class="hero-calc-label">Как удобно</p>
+          <button class="btn btn-primary hero-mini-submit" type="submit">Рассчитать стоимость</button>
+          <div class="hero-messengers" aria-label="Написать в мессенджер">
+            <a class="hero-messenger hero-messenger--whatsapp" href="https://wa.me/74951201020" target="_blank" rel="noopener">
+              <span class="hero-messenger-icon" aria-hidden="true">
+                <img class="messenger-logo messenger-logo--whatsapp" src="images/social-whatsapp.png" alt="">
+              </span>
+              <span>Написать в WhatsApp</span>
+            </a>
+            <a class="hero-messenger hero-messenger--max" href="https://max.ru/" target="_blank" rel="noopener">
+              <span class="hero-messenger-icon" aria-hidden="true">
+                <img class="messenger-logo messenger-logo--max" src="images/social-max.png" alt="">
+              </span>
+              <span>Написать в Max</span>
+            </a>
+            <a class="hero-messenger hero-messenger--telegram" href="https://t.me/" target="_blank" rel="noopener">
+              <span class="hero-messenger-icon" aria-hidden="true">
+                <img class="messenger-logo messenger-logo--telegram" src="images/social-telegram.png" alt="">
+              </span>
+              <span>Написать в Telegram</span>
+            </a>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="why-section" id="why-us" aria-labelledby="whyTitle">
+      <div class="container why-layout">
+        <header class="why-heading">
+          <h2 id="whyTitle">Почему стоит выбрать «Чистый дом»?</h2>
+          <p>Организуем уборку целиком: заранее согласуем работы и стоимость, подберём удобное время и проконтролируем результат.</p>
+        </header>
+
+        <div class="why-points" aria-label="Преимущества компании">
+          <article class="why-point">
+            <span class="why-icon why-icon-shield" aria-hidden="true"></span>
+            <h3>Защита и гарантии</h3>
+            <p>Берём ответственность за сохранность имущества и исправим замечания к уборке.</p>
+          </article>
+          <article class="why-point">
+            <span class="why-icon why-icon-cleaner" aria-hidden="true"></span>
+            <h3>Проверенные клинеры</h3>
+            <p>Подбираем аккуратных специалистов и контролируем качество выполненной работы.</p>
+          </article>
+          <article class="why-point">
+            <span class="why-icon why-icon-quality" aria-hidden="true"></span>
+            <h3>Контроль качества</h3>
+            <p>Проверяем результат и остаёмся на связи после завершения уборки.</p>
+          </article>
+          <article class="why-point">
+            <span class="why-icon why-icon-service" aria-hidden="true"></span>
+            <h3>Удобный сервис</h3>
+            <p>Заранее согласуем цену, состав работ и подходящее время приезда.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-heading centered">
+          <h2>Виды уборки</h2>
+        </div>
+
+        <div class="services-grid">
+          <button class="service-card active" type="button" data-service="maintenance">
+            <span class="service-icon"><img src="images/service-photo-maintenance.jpg" alt="Специалист выполняет поддерживающую уборку" loading="lazy"></span>
+            <strong>Поддерживающая уборка</strong>
+            <em>от 2 500 ₽</em>
+            <small>Быстрая регулярная уборка для поддержания чистоты</small>
+          </button>
+          <button class="service-card" type="button" data-service="general">
+            <span class="service-icon"><img src="images/service-photo-general.jpg" alt="Специалист выполняет генеральную уборку" loading="lazy"></span>
+            <strong>Генеральная уборка</strong>
+            <em>от 4 500 ₽</em>
+            <small>Тщательная уборка всех зон квартиры или дома</small>
+          </button>
+          <button class="service-card" type="button" data-service="renovation">
+            <span class="service-icon"><img src="images/service-photo-renovation.jpg" alt="Уборка помещения после ремонта" loading="lazy"></span>
+            <strong>Уборка после ремонта</strong>
+            <em>от 6 500 ₽</em>
+            <small>Удалим пыль, строительные загрязнения и мусор</small>
+          </button>
+          <button class="service-card" type="button" data-service="furniture">
+            <span class="service-icon"><img src="images/service-photo-furniture.jpg" alt="Профессиональная химчистка мебели" loading="lazy"></span>
+            <strong>Химчистка мебели и ковров</strong>
+            <em>от 1 500 ₽</em>
+            <small>Чистка мягкой мебели, матрасов и ковровых покрытий</small>
+          </button>
+          <button class="service-card" type="button" data-service="house">
+            <span class="service-icon"><img src="images/service-photo-house.jpg" alt="Уборка загородного дома" loading="lazy"></span>
+            <strong>Уборка домов и коттеджей</strong>
+            <em>от 7 500 ₽</em>
+            <small>Комплексная уборка больших площадей и домов</small>
+          </button>
+        </div>
+
+        <div class="center-link">
+          <a href="order.html">Рассчитать свою уборку <svg><use href="#icon-arrow"></use></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight" id="process">
+      <div class="container process-switcher">
+        <div class="process-tabs" role="tablist" aria-label="Цены и состав уборки">
+          <button class="active" type="button" role="tab" aria-selected="true" aria-controls="processPrices" id="processPricesTab" data-process-view="prices">Цены на услуги</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="processContents" id="processContentsTab" data-process-view="contents">Что входит в уборку</button>
+        </div>
+
+        <section class="process-view active" id="processPrices" role="tabpanel" aria-labelledby="processPricesTab" data-process-panel="prices">
+          <div class="price-table-wrap">
+            <table class="service-price-table">
+              <thead>
+                <tr><th scope="col">Услуга</th><th scope="col">Стоимость</th><th scope="col">Комментарий</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Поддерживающая уборка 1-комнатной квартиры</td><td>2 500 ₽</td><td>До 40 м²</td></tr>
+                <tr><td>Поддерживающая уборка 2-комнатной квартиры</td><td>3 200 ₽</td><td>До 60 м²</td></tr>
+                <tr><td>Поддерживающая уборка 3-комнатной квартиры</td><td>3 900 ₽</td><td>До 80 м²</td></tr>
+                <tr><td>Генеральная уборка 1-комнатной квартиры</td><td>4 500 ₽</td><td>До 40 м²</td></tr>
+                <tr><td>Генеральная уборка 2-комнатной квартиры</td><td>5 900 ₽</td><td>До 60 м²</td></tr>
+                <tr><td>Генеральная уборка 3-комнатной квартиры</td><td>7 200 ₽</td><td>До 80 м²</td></tr>
+                <tr><td>Уборка 1-комнатной квартиры после ремонта</td><td>6 500 ₽</td><td>До 40 м²</td></tr>
+                <tr><td>Уборка 2-комнатной квартиры после ремонта</td><td>7 900 ₽</td><td>До 60 м²</td></tr>
+                <tr><td>Уборка 3-комнатной квартиры после ремонта</td><td>9 500 ₽</td><td>До 80 м²</td></tr>
+                <tr><td>Химчистка 3-местного дивана</td><td>1 500 ₽</td><td>На дому</td></tr>
+                <tr><td>Химчистка углового дивана</td><td>2 200 ₽</td><td>На дому</td></tr>
+                <tr><td>Химчистка двуспального матраса</td><td>1 800 ₽</td><td>На дому</td></tr>
+                <tr><td>Химчистка коврового покрытия</td><td>от 350 ₽/м²</td><td>На дому</td></tr>
+                <tr><td>Уборка дома или коттеджа</td><td>от 7 500 ₽</td><td>До 100 м²</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="price-table-action"><a class="price-table-link" href="order.html">Рассчитать точную стоимость <svg><use href="#icon-arrow"></use></svg></a></div>
+        </section>
+
+        <section class="process-view" id="processContents" role="tabpanel" aria-labelledby="processContentsTab" data-process-panel="contents" hidden>
+          <div class="include-grid">
+            <figure class="include-image">
+              <img id="processImage" src="images/process-maintenance.jpg" alt="Поддерживающая уборка квартиры" loading="lazy" decoding="async">
+            </figure>
+
+            <article class="include-panel">
+              <h2 id="processTitle">Что входит в поддерживающую уборку</h2>
+              <p class="process-lead" id="processLead">Ежедневный порядок без генеральной разборки: быстро убираем видимые зоны, полы, кухню и санузел.</p>
+              
+              <div class="service-select-wrap process-service-select">
+                <select id="processServiceSelect" aria-label="Выберите тип уборки">
+                  <option value="maintenance">Поддерживающая уборка</option>
+                  <option value="general">Генеральная уборка</option>
+                  <option value="renovation">Уборка после ремонта</option>
+                  <option value="furniture">Химчистка мебели и ковров</option>
+                  <option value="house">Уборка домов и коттеджей</option>
+                </select>
+              </div>
+
+              <ul class="check-list" id="processCheckList">
+                <li><svg><use href="#icon-check"></use></svg>Пылесосим и моем полы</li>
+                <li><svg><use href="#icon-check"></use></svg>Выносим мусор</li>
+                <li><svg><use href="#icon-check"></use></svg>Протираем пыль со всех поверхностей</li>
+                <li><svg><use href="#icon-check"></use></svg>Заправляем постель по желанию</li>
+                <li><svg><use href="#icon-check"></use></svg>Чистим зеркала и стеклянные поверхности</li>
+                <li><svg><use href="#icon-check"></use></svg>Используем профессиональные средства</li>
+                <li><svg><use href="#icon-check"></use></svg>Моем сантехнику</li>
+                <li><svg><use href="#icon-check"></use></svg>Работаем по чек-листу</li>
+                <li><svg><use href="#icon-check"></use></svg>Чистим кухонные поверхности и технику</li>
+                <li><svg><use href="#icon-check"></use></svg>Гарантируем результат</li>
+              </ul>
+              <p class="info-note" id="processNote">
+                <svg><use href="#icon-shield"></use></svg>
+                <span>Чек-лист адаптируем под площадь и состояние квартиры</span>
+              </p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="before-after-section" id="examples" aria-labelledby="examplesTitle">
+      <div class="container">
+        <div class="section-heading centered before-after-heading">
+          <h2 id="examplesTitle">Примеры работ</h2>
+          <p>Наглядно показываем результат профессиональной уборки.</p>
+        </div>
+
+        <div class="before-after-carousel" data-before-after-carousel aria-roledescription="карусель" aria-label="Примеры работ до и после уборки" tabindex="0">
+          <div class="before-after-slides">
+            <div class="before-after-slide is-active" data-before-after-slide role="group" aria-roledescription="слайд" aria-label="1 из 3">
+              <div class="before-after-grid">
+                <figure class="work-sample work-sample-before">
+                  <div class="work-sample-media">
+                    <img src="images/before-kitchen-tile.png" alt="Кухонная плитка и столешница до уборки" loading="eager" decoding="async">
+                    <span class="work-sample-label">До уборки</span>
+                  </div>
+                  <figcaption>Жир, налёт и загрязнения на плитке и швах.</figcaption>
+                </figure>
+
+                <span class="before-after-arrow" aria-hidden="true">
+                  <svg><use href="#icon-arrow"></use></svg>
+                </span>
+
+                <figure class="work-sample work-sample-after">
+                  <div class="work-sample-media">
+                    <img src="images/after-kitchen-tile.png" alt="Та же кухонная плитка и столешница после уборки" loading="eager" decoding="async">
+                    <span class="work-sample-label">После уборки</span>
+                  </div>
+                  <figcaption>Чистая поверхность без следов жира и налёта.</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="before-after-slide" data-before-after-slide role="group" aria-roledescription="слайд" aria-label="2 из 3" hidden>
+              <div class="before-after-grid">
+                <figure class="work-sample work-sample-before">
+                  <div class="work-sample-media">
+                    <img src="images/before_kitchen.png" alt="Кухня с посудой и загрязнениями до уборки" loading="lazy" decoding="async">
+                    <span class="work-sample-label">До уборки</span>
+                  </div>
+                  <figcaption>Посуда, жир и следы готовки на кухонных поверхностях.</figcaption>
+                </figure>
+
+                <span class="before-after-arrow" aria-hidden="true">
+                  <svg><use href="#icon-arrow"></use></svg>
+                </span>
+
+                <figure class="work-sample work-sample-after">
+                  <div class="work-sample-media">
+                    <img src="images/after_kitchen.png" alt="Светлая чистая кухня после уборки" loading="lazy" decoding="async">
+                    <span class="work-sample-label">После уборки</span>
+                  </div>
+                  <figcaption>Чистые фасады, техника и рабочие поверхности.</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="before-after-slide" data-before-after-slide role="group" aria-roledescription="слайд" aria-label="3 из 3" hidden>
+              <div class="before-after-grid">
+                <figure class="work-sample work-sample-before">
+                  <div class="work-sample-media">
+                    <img src="images/before_living.png" alt="Гостиная с вещами и загрязнениями до уборки" loading="lazy" decoding="async">
+                    <span class="work-sample-label">До уборки</span>
+                  </div>
+                  <figcaption>Пыль, вещи и загрязнения в жилой зоне.</figcaption>
+                </figure>
+
+                <span class="before-after-arrow" aria-hidden="true">
+                  <svg><use href="#icon-arrow"></use></svg>
+                </span>
+
+                <figure class="work-sample work-sample-after">
+                  <div class="work-sample-media">
+                    <img src="images/after_living.png" alt="Уютная чистая гостиная после уборки" loading="lazy" decoding="async">
+                    <span class="work-sample-label">После уборки</span>
+                  </div>
+                  <figcaption>Свежая, чистая и готовая к отдыху гостиная.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+
+          <div class="before-after-controls">
+            <button class="before-after-nav before-after-nav-prev" type="button" data-before-after-prev aria-label="Предыдущий пример" title="Предыдущий пример">
+              <svg><use href="#icon-arrow"></use></svg>
+            </button>
+            <div class="before-after-dots" aria-label="Выбор примера">
+              <button class="before-after-dot active" type="button" data-before-after-dot="0" aria-label="Показать пример 1" aria-current="true"></button>
+              <button class="before-after-dot" type="button" data-before-after-dot="1" aria-label="Показать пример 2"></button>
+              <button class="before-after-dot" type="button" data-before-after-dot="2" aria-label="Показать пример 3"></button>
+            </div>
+            <span class="before-after-count" data-before-after-count aria-live="polite">1 из 3</span>
+            <button class="before-after-nav before-after-nav-next" type="button" data-before-after-next aria-label="Следующий пример" title="Следующий пример">
+              <svg><use href="#icon-arrow"></use></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cleaners-section" id="cleaners">
+      <div class="container">
+        <div class="section-heading centered cleaners-heading">
+          <h2>Наши клинеры</h2>
+          <p>Специалисты, которым можно доверить порядок в доме</p>
+        </div>
+
+        <div class="cleaners-carousel">
+          <button class="icon-button cleaners-nav cleaners-prev" type="button" data-cleaners-prev aria-label="Предыдущие клинеры" title="Предыдущие клинеры">
+            <svg><use href="#icon-arrow"></use></svg>
+          </button>
+
+          <div class="cleaners-track" id="cleanersTrack" aria-label="Команда клинеров">
+            <article class="cleaner-card">
+              <figure class="cleaner-photo">
+                <img src="images/cleaner_staff_1.png" alt="Клинер Анна" loading="lazy" decoding="async">
+              </figure>
+              <div class="cleaner-copy">
+                <h3>Анна</h3>
+                <p class="cleaner-role">Клинер</p>
+                <p class="cleaner-description">Аккуратная и внимательная, бережно работает с любыми поверхностями.</p>
+                <ul class="cleaner-facts">
+                  <li><svg><use href="#icon-clock"></use></svg>Опыт 4 года</li>
+                  <li><svg><use href="#icon-list"></use></svg>Более 520 уборок</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="cleaner-card">
+              <figure class="cleaner-photo">
+                <img src="images/cleaner_staff_2.png" alt="Старший клинер Михаил" loading="lazy" decoding="async">
+              </figure>
+              <div class="cleaner-copy">
+                <h3>Михаил</h3>
+                <p class="cleaner-role">Старший клинер</p>
+                <p class="cleaner-description">Специалист по генеральной уборке и сложным загрязнениям.</p>
+                <ul class="cleaner-facts">
+                  <li><svg><use href="#icon-clock"></use></svg>Опыт 5 лет</li>
+                  <li><svg><use href="#icon-list"></use></svg>Более 680 уборок</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="cleaner-card">
+              <figure class="cleaner-photo cleaner-photo-wide">
+                <img src="images/cleaner_working.png" alt="Клинер Елена за работой" loading="lazy" decoding="async">
+              </figure>
+              <div class="cleaner-copy">
+                <h3>Елена</h3>
+                <p class="cleaner-role">Клинер</p>
+                <p class="cleaner-description">Поддерживает порядок в квартирах и домах, уделяя внимание деталям.</p>
+                <ul class="cleaner-facts">
+                  <li><svg><use href="#icon-clock"></use></svg>Опыт 3 года</li>
+                  <li><svg><use href="#icon-list"></use></svg>Более 430 уборок</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="cleaner-card">
+              <figure class="cleaner-photo cleaner-photo-wide">
+                <img src="images/process-maintenance.jpg" alt="Клинер Ирина за работой" loading="lazy" decoding="async">
+              </figure>
+              <div class="cleaner-copy">
+                <h3>Ирина</h3>
+                <p class="cleaner-role">Мастер по уборке</p>
+                <p class="cleaner-description">Проводит уборку больших помещений и помогает вернуть дому свежесть.</p>
+                <ul class="cleaner-facts">
+                  <li><svg><use href="#icon-clock"></use></svg>Опыт 4 года</li>
+                  <li><svg><use href="#icon-list"></use></svg>Более 390 уборок</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <button class="icon-button cleaners-nav cleaners-next" type="button" data-cleaners-next aria-label="Следующие клинеры" title="Следующие клинеры">
+            <svg><use href="#icon-arrow"></use></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-heading split">
+          <h2>Отзывы наших клиентов</h2>
+          <a href="#quick-order">Смотреть все отзывы <svg><use href="#icon-arrow"></use></svg></a>
+        </div>
+
+        <div class="reviews-wrap">
+          <button class="icon-button review-nav" type="button" data-review-prev aria-label="Предыдущий отзыв" title="Предыдущий отзыв">
+            <svg><use href="#icon-arrow"></use></svg>
+          </button>
+
+          <div class="reviews-grid" id="reviewsGrid">
+            <article class="review-card">
+              <div class="stars" aria-label="5 из 5">
+                <svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg>
+              </div>
+              <p>Заказывала генеральную уборку квартиры после ремонта. Все сделали идеально! Особенно порадовало внимание к деталям. Спасибо большое!</p>
+              <div class="review-foot">
+                <div class="review-head">
+                  <span class="avatar avatar-a">А</span>
+                  <div>
+                    <strong>Анна Петрова</strong>
+                    <small>Отзыв из Google</small>
+                  </div>
+                </div>
+                <img class="review-source-icon" src="images/review-google.png" alt="Google">
+              </div>
+            </article>
+
+            <article class="review-card">
+              <div class="stars" aria-label="5 из 5">
+                <svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg>
+              </div>
+              <p>Регулярно пользуюсь поддерживающей уборкой. Всегда пунктуальные, вежливые и профессиональные клинеры. Рекомендую!</p>
+              <div class="review-foot">
+                <div class="review-head">
+                  <span class="avatar avatar-d">Д</span>
+                  <div>
+                    <strong>Дмитрий Соколов</strong>
+                    <small>Отзыв из Яндекса</small>
+                  </div>
+                </div>
+                <img class="review-source-icon" src="images/review-yandex.png" alt="Яндекс">
+              </div>
+            </article>
+
+            <article class="review-card">
+              <div class="stars" aria-label="5 из 5">
+                <svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg>
+              </div>
+              <p>Отличная химчистка дивана и ковра. Убрали все пятна, выглядит как новый! Буду обращаться еще.</p>
+              <div class="review-foot">
+                <div class="review-head">
+                  <span class="avatar avatar-e">Е</span>
+                  <div>
+                    <strong>Екатерина Михайлова</strong>
+                    <small>Отзыв из 2ГИС</small>
+                  </div>
+                </div>
+                <img class="review-source-icon" src="images/review-2gis.png" alt="2ГИС">
+              </div>
+            </article>
+          </div>
+
+          <button class="icon-button review-nav" type="button" data-review-next aria-label="Следующий отзыв" title="Следующий отзыв">
+            <svg><use href="#icon-arrow"></use></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight" id="quick-order">
+      <div class="container quick-order">
+        <article class="quick-form-panel">
+          <h2>Быстрый заказ</h2>
+          <p>Нажмите на поле, чтобы подставить данные для расчёта.</p>
+          <form class="lead-form" data-lead-form>
+            <label>
+              <span>Ваше имя</span>
+              <input type="text" name="name" placeholder="Ваше имя" autocomplete="off" readonly aria-readonly="true" data-demo-autofill>
+            </label>
+            <label>
+              <span>Телефон</span>
+              <input type="tel" name="phone" placeholder="Телефон" autocomplete="off" readonly aria-readonly="true" data-demo-autofill>
+            </label>
+            <button class="btn btn-primary" type="submit">Рассчитать стоимость <svg><use href="#icon-arrow"></use></svg></button>
+          </form>
+        </article>
+
+        <article class="subscription-panel" id="subscription">
+          <div>
+            <h2>Подписка на уборку</h2>
+            <p>Регулярная уборка со скидкой до 20%</p>
+            <ul>
+              <li><svg><use href="#icon-check"></use></svg>Экономия времени и денег</li>
+              <li><svg><use href="#icon-check"></use></svg>Фиксированная цена</li>
+              <li><svg><use href="#icon-check"></use></svg>Приоритетное бронирование</li>
+              <li><svg><use href="#icon-check"></use></svg>Отмена или перенос без штрафов</li>
+            </ul>
+            <button class="btn btn-outline open-modal" type="button">Подробнее о подписке</button>
+          </div>
+          <figure>
+            <img src="images/service_standard.png" alt="Набор для уборки">
+            <span>до<br><strong>20%</strong></span>
+          </figure>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Чистый дом">
+          <span class="brand-mark"><svg><use href="#icon-home"></use></svg></span>
+          <span>
+            <strong>Чистый дом</strong>
+            <small>Клининговая компания</small>
+          </span>
+        </a>
+        <p>Мы делаем ваш дом чище, а вашу жизнь комфортнее.</p>
+        <div class="socials">
+          <a href="https://vk.com" aria-label="VK"><img src="images/social-vk.png" alt=""></a>
+          <a href="https://t.me" aria-label="Telegram"><img src="images/social-telegram.png" alt=""></a>
+          <a href="https://wa.me/74951201020" aria-label="WhatsApp"><img src="images/social-whatsapp.png" alt=""></a>
+        </div>
+      </div>
+
+      <div>
+        <h3>Услуги</h3>
+        <a href="#services">Поддерживающая уборка</a>
+        <a href="#services">Генеральная уборка</a>
+        <a href="#services">Уборка после ремонта</a>
+        <a href="#services">Химчистка мебели и ковров</a>
+        <a href="#services">Уборка домов и коттеджей</a>
+      </div>
+
+      <div>
+        <h3>Компания</h3>
+        <a href="#process">О нас</a>
+        <a href="#process">Как мы работаем</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="order.html">Цены</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+
+      <div class="contact-list">
+        <h3>Контакты</h3>
+        <a href="tel:+74951201020"><svg><use href="#icon-phone"></use></svg>+7 (495) 120-10-20</a>
+        <a href="mailto:info@chistydom.ru">info@chistydom.ru</a>
+        <span>г. Москва, ул. Чистая, д. 10</span>
+        <span>Ежедневно с 8:00 до 22:00</span>
+      </div>
+
+      <div class="footer-badge">
+        <span><svg><use href="#icon-shield"></use></svg></span>
+        <p>Страхование имущества на время уборки</p>
+        <small>© 2024 Клининговая компания «Чистый дом»</small>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="leadModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="icon-button modal-close" type="button" data-close-modal aria-label="Закрыть">
+        <svg><use href="#icon-x"></use></svg>
+      </button>
+      <h2 id="modalTitle">Быстрый заказ</h2>
+      <p>Нажмите на поле, чтобы подставить данные для расчёта.</p>
+      <form class="lead-form modal-form" data-lead-form>
+        <label>
+          <span>Ваше имя</span>
+          <input type="text" name="name" placeholder="Ваше имя" autocomplete="off" readonly aria-readonly="true" data-demo-autofill>
+        </label>
+        <label>
+          <span>Телефон</span>
+          <input type="tel" name="phone" placeholder="Телефон" autocomplete="off" readonly aria-readonly="true" data-demo-autofill>
+        </label>
+        <input type="hidden" name="summary" id="modalSummary">
+        <button class="btn btn-primary" type="submit">Рассчитать стоимость <svg><use href="#icon-arrow"></use></svg></button>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><span data-toast-message>Демо-заявка. Данные не отправлены.</span></div>
+
+  <script src="app.js?v=hero-layered-102"></script>
+</body>
+</html>

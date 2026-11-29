@@ -31,6 +31,12 @@
             </button>
         </div>
     </nav>
+    <div id="cover-start" aria-hidden="true" style="position:absolute;top:0;width:1px;height:40px;pointer-events:none"></div>
+    <script>
+      new IntersectionObserver(([entry]) => {
+        document.querySelector('.nav').classList.toggle('mobile-nav-solid', !entry.isIntersecting);
+      }).observe(document.getElementById('cover-start'));
+    </script>
 
     <!-- Hero Section -->
     <header class="hero">
@@ -39,12 +45,7 @@
                 <p class="hero-badge">Москва и область</p>
                 <h1 class="hero-title">Премиальная недвижимость<span class="hero-title-break"> в Москве</span></h1>
                 <p class="hero-subtitle">Подбираем квартиры и дома под ваш бюджет. Проверяем документы и сопровождаем сделку до передачи ключей.</p>
-            </div>
-            <div class="mobile-catalog-actions" hidden>
-                <button class="btn btn-primary catalog-trigger" type="button">Смотреть объекты <i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
-                <button class="mobile-filter-toggle" type="button" aria-expanded="false" aria-controls="property-filter">
-                    Параметры <i class="ph ph-caret-down" aria-hidden="true"></i>
-                </button>
+                <p class="mobile-hero-subtitle" hidden>Подбираем квартиры и дома<br>под ваш бюджет</p>
             </div>
             <form class="filter-bar hero-search" id="property-filter" aria-label="Поиск недвижимости" novalidate>
                 <div class="filter-group district-field">
@@ -88,11 +89,12 @@
                 <div class="hero-image-wrapper">
                     <picture>
                         <source media="(width: 768px)" srcset="./assets/hero-glass-mobile.webp">
-                        <source media="(max-width: 767px)" srcset="./assets/hero-cinematic-v3.webp">
+                        <source media="(max-width: 767px)" srcset="./assets/hero-mobile-lake.webp">
                         <img src="./assets/hero-glass-background.webp" data-square-src="./assets/hero_1781000588796.png" data-wide-src="./assets/hero-wide-v2.png" data-cinematic-src="./assets/hero-cinematic-v3.webp" alt="Современная вилла у воды" class="hero-image" width="1536" height="1024" fetchpriority="high">
                     </picture>
                 </div>
             </div>
+            <p class="mobile-hero-proof" hidden>120+ объектов <span aria-hidden="true">·</span> 7 лет на рынке</p>
             <ul class="hero-facts" aria-label="Факты о работе агентства">
                 <li class="hero-fact">
                     <div class="hero-fact-mark">
@@ -412,6 +414,5 @@
     </div>
 
     <script src="app.js"></script>
-    <script src="mobile-search.js"></script>
 </body>
 </html>

@@ -1,28 +1,51 @@
-/* Phone poster: copy above a shared portrait + awards stage. */
-.offer-stage--intro .offer-copy { padding: 26px 20px 0; }
-.offer-title--intro { max-width: 24ch; font-size: clamp(26px, 7.45vw, 36px); line-height: 1.12; }
-.offer-description { margin-top: 14px; text-wrap: pretty; }
-.offer-cta { min-width: 182px; min-height: 48px; padding: 12px 24px; margin-top: 18px; }
-.offer-stage--intro .clinic-awards {
-  width: 42%; max-width: 186px; grid-template-columns: 1fr;
-  margin: 24px 0 14px; gap: 12px;
+/* The copy and cutout share the same grid area; the laurels have their own baseline. */
+.offer-stage { --gutter: clamp(16px,5vw,28px); }
+.offer-stage.offer-stage--intro, .offer-stage.offer-stage--promotion {
+  display: grid; grid-template-columns: minmax(0,1fr); height: auto;
+  grid-template-rows: auto auto auto auto 48px auto; isolation: isolate;
 }
-.offer-stage--intro .clinic-award-mark { width: 98px; height: 42px; }
-.offer-stage--intro .clinic-award p { margin: 2px 0 0; max-width: 16ch; line-height: 1.25; }
-.offer-stage--intro .offer-art {
-  position: absolute; width: 62%; height: 264px; inset: auto 0 46px auto;
+.offer-stage .offer-copy, .offer-stage .offer-copy-inner { display: contents; }
+.offer-stage .offer-backdrop { background: linear-gradient(110deg,#fafcfe 15%,#e3eef7 82%); }
+.offer-stage .offer-interior { opacity: .12; }
+.offer-stage .offer-art {
+  grid-area: 1 / 1 / 6 / 2; inset: auto; align-self: stretch; position: relative;
+  width: 100%; height: auto; order: 0; overflow: clip;
 }
-.offer-stage--intro .offer-image--portrait {
-  width: auto; height: 142%; top: -3px; right: 48%; transform: translateX(50%);
+.offer-stage .offer-image--portrait {
+  top: 7%; bottom: auto; right: -18%; width: min(73%,370px); height: auto; transform: none;
 }
+.offer-stage .offer-image--cutout {
+  top: auto; bottom: 0; right: -7%; width: 82%; height: auto; transform: none;
+}
+.offer-copy-inner > :not(.clinic-awards) { position: relative; z-index: 1; grid-column: 1; margin-left: var(--gutter); justify-self: start; }
+.offer-copy-inner .offer-title { grid-row: 1; margin-top: 30px; }
+.offer-copy-inner .offer-description { grid-row: 2; }
+.offer-copy-inner .offer-prices { grid-row: 3; }
+.offer-copy-inner .offer-cta { grid-row: 4; }
+.offer-title { max-width: 68%; font-size: clamp(28px,7.6vw,45px); line-height: 1.06; text-wrap: balance; }
+.offer-title--intro { max-width: 67%; font-size: clamp(24px,6.55vw,38px); line-height: 1.09; }
+.offer-description { max-width: 58%; margin-top: 12px; font-size: 15px; line-height: 1.42; text-wrap: pretty; }
+.offer-stage--intro .offer-description { max-width: 58%; }
+.offer-cta { min-width: 0; min-height: 46px; padding: 10px 19px; gap: 12px; margin-top: 17px; }
+.offer-stage .offer-prices { margin-top: 15px; gap: 5px 12px; max-width: 60%; }
+.offer-stage .offer-price { font-size: clamp(24px,6.6vw,33px); }
+.offer-stage .offer-old-price { font-size: 14px; }
 .offer-stage .offer-controls {
-  position: relative; order: 3; inset: auto; height: 46px; flex: none;
-  background: #f4f7fb; border-top: 1px solid #dce4ee;
+  grid-area: 5 / 1; align-self: end; position: relative; inset: auto; order: 0;
+  display: flex; align-items: center; width: fit-content; height: 44px; margin-left: calc(var(--gutter) - 8px);
 }
-.offer-stage--promotion { height: auto; display: flex; flex-direction: column; }
-.offer-stage--promotion .offer-copy { height: auto; padding: 26px 20px 0; }
-.offer-stage--promotion .offer-art { position: relative; order: 2; inset: auto; height: clamp(190px,55vw,300px); margin-top: 16px; }
-.offer-stage--promotion .offer-image--cutout { height: 100%; width: auto; right: 0; }
+.offer-controls .hero-arrow, .offer-controls .offer-pagination { position: static; transform: none; }
+.offer-controls .hero-arrow { width: 44px; }
+.offer-controls .hero-arrow svg { width: 22px; }
+.offer-controls .hero-arrow--next { order: 2; }
+.offer-controls .offer-dot { width: 6px; height: 6px; }
+.offer-stage--intro .clinic-awards {
+  grid-area: 6 / 1; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px;
+  position: relative; z-index: 1; margin: 0; padding: 12px var(--gutter) 14px;
+  max-width: none; width: 100%; background: #f5f8fb;
+}
+.offer-stage--intro .clinic-award-mark { width: 96px; height: 44px; }
+.offer-stage--intro .clinic-award p { margin: 3px auto 0; max-width: 15ch; line-height: 1.3; }
 .rating-card { min-height: 145px; grid-template-rows: 32px 1fr; }
 .rating-card .rating-logo { height: 32px; }
 .rating-card .rating-logo + div { padding-top: 12px; }

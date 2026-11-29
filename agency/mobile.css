@@ -4,17 +4,30 @@
 .nav-contact { min-height: 44px; }
 .hero { min-height: 0; padding: 64px 0 0; background: #101c29; }
 .hero-container { position: relative; align-items: stretch; }
-.hero-content { order: 1; text-align: left; padding-top: 20px; }
+.hero-content { order: 1; text-align: left; padding-top: 24px; }
 .hero-title { font-size: clamp(32px,9.3vw,54px); line-height: 1.04; text-wrap: balance; }
-.hero-subtitle { margin: 14px 0 0; color: #d3dce5; line-height: 1.5; }
+.hero-subtitle { margin: 12px 0 0; max-width: 42ch; color: #d3dce5; line-height: 1.48; }
 .hero-visual {
   order: 0; position: relative; z-index: 0; inset: auto; width: calc(100% + 40px);
-  height: clamp(150px,44vw,245px); margin: 0 -20px; pointer-events: none;
+  height: clamp(174px,55vw,295px); margin: 0 -20px; pointer-events: none;
 }
 .hero-visual:after { display: none; }
-.hero-image { object-position: center 74%; filter: none; }
+.hero-image { object-position: 64% 66%; filter: none; }
+.mobile-catalog-actions:not([hidden]) {
+  order: 2; display: flex; align-items: stretch; flex-wrap: wrap;
+  gap: 5px 10px; margin-top: 22px;
+}
+.mobile-catalog-actions .btn { gap: 12px; padding: 0 18px; min-height: 48px; font-size: 15px; }
+.mobile-filter-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 7px; border: 0; background: transparent;
+  font: inherit; font-size: 14px; color: #e2ebf2; cursor: pointer;
+}
+.mobile-filter-toggle[aria-expanded="true"] { text-decoration: underline; text-underline-offset: 4px; }
+.mobile-filter-toggle[aria-expanded="true"] i { transform: rotate(180deg); }
+.hero .hero-search[hidden] { display: none; }
 .hero-search {
-  position: relative; z-index: 2; order: 2; width: 100%; max-width: none;
+  position: relative; z-index: 2; order: 3; width: 100%; max-width: none;
   margin: 20px 0 0; padding: 8px; background: #192938; backdrop-filter: none;
   border: 1px solid #455867; border-radius: 14px;
 }
@@ -22,6 +35,6 @@
 .hero-search .district-trigger { min-height: 44px; }
 .hero-search .budget-field { grid-column: auto; }
 .hero-search .filter-btn { margin-top: 4px; min-height: 48px; }
-.hero-facts { order: 3; width: 100%; justify-content: space-around; margin: 19px 0 24px; gap: 6px; }
+.hero-facts { order: 4; width: 100%; justify-content: space-around; margin: 22px 0 20px; padding-top: 16px; border-top: 1px solid #344453; gap: 6px; }
 .catalog-section { padding-top: 38px; }
 .bento-grid { grid-auto-rows: clamp(330px,98vw,430px); }

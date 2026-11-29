@@ -40,6 +40,12 @@
                 <h1 class="hero-title">Премиальная недвижимость<span class="hero-title-break"> в Москве</span></h1>
                 <p class="hero-subtitle">Подбираем квартиры и дома под ваш бюджет. Проверяем документы и сопровождаем сделку до передачи ключей.</p>
             </div>
+            <div class="mobile-catalog-actions" hidden>
+                <button class="btn btn-primary catalog-trigger" type="button">Смотреть объекты <i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
+                <button class="mobile-filter-toggle" type="button" aria-expanded="false" aria-controls="property-filter">
+                    Параметры <i class="ph ph-caret-down" aria-hidden="true"></i>
+                </button>
+            </div>
             <form class="filter-bar hero-search" id="property-filter" aria-label="Поиск недвижимости" novalidate>
                 <div class="filter-group district-field">
                     <span class="filter-label" id="district-label">Район</span>
@@ -406,5 +412,6 @@
     </div>
 
     <script src="app.js"></script>
+    <script src="mobile-search.js"></script>
 </body>
 </html>

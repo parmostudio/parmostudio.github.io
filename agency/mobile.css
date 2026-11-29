@@ -1,0 +1,27 @@
+/* Mobile editorial cover: headline, architecture, search. */
+.nav { background: #0b1520; }
+.nav-container { height: 64px; }
+.nav-contact { min-height: 44px; }
+.hero { min-height: 0; padding: 94px 0 0; background: #101c29; }
+.hero-container { position: relative; align-items: stretch; }
+.hero-content { text-align: left; }
+.hero-title { font-size: clamp(32px,9.3vw,54px); line-height: 1.04; text-wrap: balance; }
+.hero-subtitle { margin: 14px 0 0; color: #d3dce5; line-height: 1.5; }
+.hero-visual {
+  order: 1; position: relative; z-index: 0; inset: auto; width: calc(100% + 40px);
+  height: clamp(172px,49vw,270px); margin: 22px -20px 0; pointer-events: none;
+}
+.hero-visual:after { display: none; }
+.hero-image { object-position: center 74%; filter: none; }
+.hero-search {
+  position: relative; z-index: 2; order: 2; width: 100%; max-width: none;
+  margin: -20px 0 0; padding: 8px; background: #192938; backdrop-filter: none;
+  border: 1px solid #455867; border-radius: 14px;
+}
+.hero-search .filter-group { min-width: 0; min-height: 56px; padding: 6px 12px; }
+.hero-search .district-trigger { min-height: 44px; }
+.hero-search .budget-field { grid-column: auto; }
+.hero-search .filter-btn { margin-top: 4px; min-height: 48px; }
+.hero-facts { order: 3; width: 100%; justify-content: space-around; margin: 19px 0 24px; gap: 6px; }
+.catalog-section { padding-top: 38px; }
+.bento-grid { grid-auto-rows: clamp(330px,98vw,430px); }

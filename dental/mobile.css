@@ -1,0 +1,35 @@
+/* Phone poster: copy above a shared portrait + awards stage. */
+.offer-stage--intro .offer-copy { padding: 26px 20px 0; }
+.offer-title--intro { max-width: 24ch; font-size: clamp(26px, 7.45vw, 36px); line-height: 1.12; }
+.offer-description { margin-top: 14px; text-wrap: pretty; }
+.offer-cta { min-width: 182px; min-height: 48px; padding: 12px 24px; margin-top: 18px; }
+.offer-stage--intro .clinic-awards {
+  width: 42%; max-width: 186px; grid-template-columns: 1fr;
+  margin: 24px 0 14px; gap: 12px;
+}
+.offer-stage--intro .clinic-award-mark { width: 98px; height: 42px; }
+.offer-stage--intro .clinic-award p { margin: 2px 0 0; max-width: 16ch; line-height: 1.25; }
+.offer-stage--intro .offer-art {
+  position: absolute; width: 62%; height: 264px; inset: auto 0 46px auto;
+}
+.offer-stage--intro .offer-image--portrait {
+  width: auto; height: 142%; top: -3px; right: 48%; transform: translateX(50%);
+}
+.offer-stage .offer-controls {
+  position: relative; order: 3; inset: auto; height: 46px; flex: none;
+  background: #f4f7fb; border-top: 1px solid #dce4ee;
+}
+.offer-stage--promotion { height: auto; display: flex; flex-direction: column; }
+.offer-stage--promotion .offer-copy { height: auto; padding: 26px 20px 0; }
+.offer-stage--promotion .offer-art { position: relative; order: 2; inset: auto; height: clamp(190px,55vw,300px); margin-top: 16px; }
+.offer-stage--promotion .offer-image--cutout { height: 100%; width: auto; right: 0; }
+.rating-card { min-height: 145px; grid-template-rows: 32px 1fr; }
+.rating-card .rating-logo { height: 32px; }
+.rating-card .rating-logo + div { padding-top: 12px; }
+.service-catalog { display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; overflow: visible; }
+.service-catalog-card { display: grid; grid-template-columns: 30% 1fr; max-width: none; border: 1px solid #e0e7ef; }
+.service-catalog-image { height: 100%; padding: 8px; }
+.service-catalog-content { padding: 14px 16px 4px; }
+.service-catalog-content h3 { font-size: 19px; }
+.service-catalog-description { min-height: 0; margin: 4px 0; line-height: 1.4; }
+.service-catalog-price { margin: 5px 0 0; font-size: 18px; }

@@ -7,6 +7,8 @@
   <title>Чистый дом - клининговая компания в Москве</title>
   <meta name="description" content="Профессиональная уборка квартир, домов и коттеджей в Москве. Честная стоимость, удобное время и заказ без предоплаты.">
   <link rel="stylesheet" href="style.css?v=hero-layered-115">
+  <link rel="stylesheet" href="./mobile.css" media="(max-width: 767px)">
+  <style media="(min-width: 768px)">.clean-quote-jump { display: none; }</style>
 </head>
 <body>
   <svg class="svg-sprite" aria-hidden="true">
@@ -186,6 +188,7 @@
             <span>уборка квартир</span>
           </h1>
           <p>Приедем в удобное окно и бережно наведём чистоту за 2–4 часа.</p>
+          <a class="btn btn-primary clean-quote-jump" href="#clean-calculator">Рассчитать стоимость</a>
           <ul class="hero-benefits" aria-label="Преимущества заказа">
             <li>Цена известна заранее</li>
             <li>Проверенные клинеры</li>
@@ -198,7 +201,7 @@
         </figure>
       </div>
 
-      <form class="container hero-mini-calc" data-mini-calc>
+      <form id="clean-calculator" class="container hero-mini-calc" data-mini-calc>
         <div class="hero-calc-column hero-calc-parameters">
           <p class="hero-calc-label">Параметры уборки</p>
           <div class="mini-stepper">

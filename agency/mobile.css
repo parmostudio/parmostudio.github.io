@@ -8,8 +8,9 @@
   grid-template-areas: "content" "search" "proof";
   gap: 0; padding: 0 clamp(14px, 4.6vw, 28px) 44px;
 }
-.hero-image { object-position: center 52%; filter: none; }
-.hero-visual:after { display: none; }
+.hero-image { object-position: center 52%; filter: brightness(.82) saturate(.74); }
+/* Extend the shared fade to the page background across the mobile waterline. */
+.hero-visual:after { height: clamp(168px, 29%, 300px); }
 .hero-content {
   min-height: 54vh; min-height: 54svh; padding: clamp(76px, 9.4svh, 100px) 0 22px;
   text-align: center; color: #fff;

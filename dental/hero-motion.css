@@ -1,0 +1,33 @@
+/* The artwork stays mounted; the copy is replaced on each slide change. */
+.hero-carousel .hero-copy-enter { animation: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-carousel { --slide-ease: cubic-bezier(.23, 1, .32, 1); }
+  .offer-image { transition: opacity 250ms ease-in-out; }
+  .offer-dot { transition: background-color 160ms ease; }
+  .offer-copy-inner > :is(.offer-title, .offer-description, .offer-prices, .offer-cta, .clinic-awards) {
+    transition: opacity 220ms var(--slide-ease);
+  }
+  .offer-copy-inner > .offer-cta {
+    transition: opacity 220ms var(--slide-ease), background-color 150ms ease;
+  }
+  @starting-style {
+    .offer-copy-inner > :is(.offer-title, .offer-description, .offer-prices, .offer-cta, .clinic-awards) {
+      opacity: 0;
+    }
+  }
+}
+
+/* Keep the following section still when the awards give way to the offer. */
+@media (max-width: 767px) {
+  .hero-carousel .offer-stage {
+    min-block-size: max(452px, 28rem);
+    grid-template-rows: max-content max-content max-content minmax(min-content,1fr) max-content 44px;
+  }
+  .offer-copy-inner .offer-cta { align-self: start; }
+  .offer-stage--intro .clinic-awards { grid-row: 5; }
+  .offer-stage--intro .offer-art { grid-row: 1 / 5; }
+  .offer-stage--promotion .offer-art { grid-row: 1 / 7; }
+  .hero-carousel .offer-controls { grid-row: 6; }
+  .offer-stage--intro .offer-controls { background: #f5f8fb; width: 100%; margin: 0; padding-left: calc(var(--gutter) - 8px); }
+}

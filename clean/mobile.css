@@ -1,16 +1,26 @@
 .hero { padding-bottom: 24px; }
 .hero:after { background: #f4f8fc; }
-.hero-stage { width: calc(100% - 40px); padding: 14px 0 0; }
+.hero-stage {
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-areas: "ratings ratings" "title title" "lead person" "action person" "facts facts";
+  width: calc(100% - 40px); padding: 14px 0 0; align-items: start;
+}
+.hero-stage .hero-copy { display: contents; }
+.hero-stage .hero-review-above { grid-area: ratings; }
+.hero-stage h1 { grid-area: title; }
 .hero-review-above { margin-bottom: 14px; gap: 12px; }
 .hero-rating-link { min-height: 44px; align-items: center; }
 .hero-rating-badge img { width: clamp(93px,26vw,118px); }
 .hero-copy h1 { font-size: clamp(28px,8.25vw,48px); line-height: 1.06; }
-.hero-copy > p:not(.hero-eyebrow) { width: 65%; font-size: 16px; margin-top: 14px; line-height: 1.48; }
-.hero .clean-quote-jump { display: inline-flex; width: fit-content; min-height: 48px; margin-top: 18px; }
-.hero-benefits { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 20px 0 0; padding: 14px 0; border-top: 1px solid #cbd9e7; gap: 8px; background: #f4f8fc; }
+.hero-copy > p:not(.hero-eyebrow) { grid-area: lead; align-self: end; width: auto; font-size: 16px; margin-top: 18px; line-height: 1.45; }
+.hero .clean-quote-jump { grid-area: action; justify-self: start; align-self: start; display: inline-flex; width: fit-content; max-width: 100%; min-width: 0; min-height: 48px; margin: 14px 0 20px; padding-inline: 13px; white-space: normal; line-height: 1.2; text-align: center; }
+.hero-benefits { grid-area: facts; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 0; padding: 14px 0; border-top: 1px solid #cbd9e7; gap: 8px; background: #f4f8fc; }
 .hero-benefits li { white-space: normal; line-height: 1.3; font-size: 13px; }
-.hero-person { position: absolute; inset: auto -4px 60px auto; width: 33%; height: 120px; margin: 0; transform: none; overflow: hidden; border-radius: 10px; background: #dfebf6; }
-.hero-person img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.hero-person {
+  grid-area: person; align-self: end; justify-self: end; position: static;
+  width: min(100%,185px); height: auto; margin: 0; transform: none; background: transparent;
+}
+.hero-person img { display: block; width: 100%; height: auto; filter: none; }
 @media (max-width: 369px) {
   .hero .clean-quote-jump { padding-inline: 14px; font-size: 14px; }
 }

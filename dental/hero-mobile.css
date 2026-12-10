@@ -1,0 +1,158 @@
+/* Both mobile slides share one height, reading order, and navigation baseline. */
+@media (max-width: 767px) {
+  .hero-carousel .offer-stage {
+    --hero-gutter: 20px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto minmax(22px, 1fr) auto 52px;
+    height: auto;
+    min-height: clamp(508px, 132vw, 580px);
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .offer-stage .offer-copy,
+  .offer-stage .offer-copy-inner { display: contents; }
+
+  .offer-stage .offer-backdrop {
+    background: linear-gradient(115deg, #f9fbfe 12%, #e5eef7 100%);
+  }
+  .offer-stage .offer-interior { opacity: .09; }
+
+  .offer-stage .offer-art {
+    position: relative;
+    inset: auto;
+    grid-area: 2 / 1 / 6 / 2;
+    width: 100%;
+    height: auto;
+    align-self: stretch;
+    overflow: clip;
+  }
+  .offer-stage--intro .offer-art {
+    mask-image: linear-gradient(#000 83%, transparent);
+  }
+  .offer-stage--promotion .offer-art { grid-row: 1 / -1; }
+  .offer-stage .offer-image--portrait {
+    top: 0;
+    right: -11%;
+    width: clamp(202px, 64%, 365px);
+    height: auto;
+    transform: none;
+  }
+  .offer-stage .offer-image--cutout {
+    top: auto;
+    right: -9%;
+    bottom: -18px;
+    width: clamp(410px, 132%, 755px);
+    height: auto;
+    transform: none;
+  }
+
+  .offer-copy-inner > :is(.offer-title, .offer-description, .offer-prices, .offer-cta) {
+    position: relative;
+    z-index: 1;
+    grid-column: 1;
+    align-self: start;
+    justify-self: start;
+    min-width: 0;
+    margin-inline: var(--hero-gutter);
+  }
+  .offer-copy-inner .offer-title {
+    grid-row: 1;
+    margin-top: 26px;
+    font-size: clamp(30px, 8vw, 47px);
+    line-height: 1.07;
+  }
+  .offer-copy-inner .offer-title--intro {
+    max-width: 29ch;
+    font-size: clamp(25px, 7vw, 39px);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .offer-stage--promotion .offer-title .offer-discount {
+    margin-top: 8px;
+    font-size: .62em;
+  }
+  .offer-copy-inner .offer-description {
+    grid-row: 2;
+    max-width: min(55%, 286px);
+    margin-top: 12px;
+    font-size: clamp(14px, 3.8vw, 15px);
+    line-height: 1.43;
+    text-wrap: pretty;
+  }
+  .offer-stage--promotion .offer-description { max-width: min(73%, 326px); }
+  .offer-copy-inner .offer-prices {
+    grid-row: 3;
+    gap: 4px 11px;
+    margin-top: 16px;
+  }
+  .offer-stage .offer-price {
+    font-size: clamp(24px, 7vw, 36px);
+    white-space: nowrap;
+  }
+  .offer-stage .offer-old-price {
+    font-size: clamp(13px, 3.65vw, 17px);
+    white-space: nowrap;
+  }
+  .offer-stage .offer-copy-inner .offer-cta {
+    grid-row: 4;
+    min-width: 0;
+    min-height: 48px;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 10px 18px;
+    font-size: 15px;
+  }
+
+  .offer-stage--intro .clinic-awards {
+    position: relative;
+    z-index: 1;
+    grid-area: 6 / 1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 6px var(--hero-gutter) 8px;
+  }
+  .offer-stage--intro .clinic-award-mark {
+    width: 106px;
+    height: 45px;
+  }
+  .offer-stage--intro .clinic-award-mark h2 {
+    inset-inline: 23%;
+    font-size: clamp(11px, 3vw, 13px);
+  }
+  .offer-stage--intro .clinic-award p {
+    max-width: 15ch;
+    margin: 4px 0 0;
+    font-size: clamp(11px, 2.95vw, 12px);
+    line-height: 1.3;
+    overflow-wrap: normal;
+  }
+
+  .offer-stage .offer-controls {
+    position: relative;
+    inset: auto;
+    grid-area: 7 / 1;
+    display: flex;
+    align-items: center;
+    align-self: center;
+    justify-self: start;
+    margin-inline-start: calc(var(--hero-gutter) - 9px);
+  }
+  .offer-controls .hero-arrow,
+  .offer-controls .offer-pagination {
+    position: static;
+    transform: none;
+  }
+  .offer-controls .hero-arrow { width: 44px; }
+  .offer-controls .hero-arrow svg { width: 22px; }
+  .offer-controls .hero-arrow--next { order: 2; }
+  .offer-controls .offer-dot { width: 7px; height: 7px; }
+  .offer-controls .offer-dot.is-active { width: 15px; border-radius: 999px; }
+}
+
+@media (max-width: 360px) {
+  .offer-stage--intro .offer-copy-inner .offer-description { max-width: 58%; }
+}
